@@ -99,7 +99,7 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
                         </svg>
-                        <span>공고 확인</span>
+                        <span>채권신고 공고 확인</span>
                     </button>
                 </div>
             </div>
@@ -138,7 +138,7 @@
             
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button type="button" onclick="openNoticeModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-xl shadow-blue-600/30 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
-                    <span>공고문 보기</span>
+                    <span>채권신고 공고 보기</span>
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                     </svg>
@@ -296,7 +296,7 @@
                     <div class="flex items-center gap-3">
                         <span class="px-2.5 py-1 rounded-md bg-blue-600 text-white text-xs font-bold shrink-0">공고</span>
                         <span class="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors text-base">
-                            [공고] 시티모빌 주식회사 주요 안내 및 공고
+                            채권신고 공고 (제1회)
                         </span>
                     </div>
                     <div class="flex items-center gap-4 text-sm text-slate-500 shrink-0 pl-12 sm:pl-0">
@@ -361,15 +361,15 @@
         <div class="absolute inset-0 bg-navy-950/75 backdrop-blur-sm transition-opacity" onclick="closeNoticeModal()"></div>
 
         <!-- 모달 본체 -->
-        <div class="relative z-10 w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden modal-animate border border-slate-200">
+        <div class="relative z-10 w-full max-w-xl bg-white rounded-3xl shadow-2xl overflow-hidden modal-animate border border-slate-200">
             <!-- 모달 상단 헤더 -->
             <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-blue-900 px-6 py-5 text-white flex items-start justify-between gap-4">
                 <div>
                     <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/30 border border-blue-400/40 text-blue-200 text-[11px] font-semibold mb-2">
-                        공식 공고 · 2026.12.21
+                        상법상 공고 · 2026.12.21
                     </div>
                     <h2 id="modalTitle" class="text-lg sm:text-xl font-bold leading-snug">
-                        [공고] 시티모빌 주식회사 주요 안내 및 공고
+                        채권신고 공고 (제1회)
                     </h2>
                 </div>
                 <button type="button" onclick="closeNoticeModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="팝업 닫기">
@@ -380,32 +380,49 @@
             </div>
 
             <!-- 모달 본문 -->
-            <div class="px-6 py-6 text-slate-700 text-sm sm:text-[15px] leading-relaxed space-y-4 max-h-[60vh] overflow-y-auto">
-                <p class="font-medium text-slate-900">
-                    항상 시티모빌 주식회사를 아껴주시고 성원해 주시는 주주 및 관계자 여러분께 깊은 감사의 말씀을 드립니다.
-                </p>
-                <p>
-                    당사는 경영 효율화 및 법인 운영 체계의 투명한 정비를 위하여 아래와 같이 주요 사항을 공식 안내·공고합니다. 관련 문의 사항이 있으신 경우 본점 주소지 또는 공식 연락처를 통해 확인해 주시기 바랍니다.
+            <div class="px-6 py-6 text-slate-700 text-sm sm:text-[15px] leading-relaxed space-y-5 max-h-[65vh] overflow-y-auto">
+                <p class="font-medium text-slate-900 leading-7">
+                    시티모빌 주식회사는 2026년 12월 21일 주주총회(또는 서면결의)의 결의로 해산하였으므로, 당 회사에 대하여 채권을 가진 분은 이 공고 게재의 익일로부터 2개월 이내에 그 채권을 신고하시기 바랍니다. 만약 위 기간 내에 신고하지 아니하면 청산에서 제외됨을 알려드립니다.
                 </p>
 
-                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-sm">
-                    <div class="flex gap-2">
-                        <span class="font-semibold text-slate-900 shrink-0 w-20">공고명</span>
-                        <span class="text-slate-700">시티모빌 주식회사 주요 안내 및 공고</span>
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 sm:p-5 space-y-2.5 text-sm">
+                    <div class="flex flex-col sm:flex-row sm:gap-3">
+                        <span class="font-semibold text-slate-900 shrink-0 sm:w-28">상호</span>
+                        <span class="text-slate-700">시티모빌 주식회사 (CityMobile Inc.)</span>
                     </div>
-                    <div class="flex gap-2">
-                        <span class="font-semibold text-slate-900 shrink-0 w-20">공고일자</span>
+                    <div class="flex flex-col sm:flex-row sm:gap-3">
+                        <span class="font-semibold text-slate-900 shrink-0 sm:w-28">본점 소재지</span>
+                        <span class="text-slate-700">경기도 남양주시 별내중앙로 30, 6층 605-181호 (별내동, 별내 로데오몰)</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:gap-3">
+                        <span class="font-semibold text-slate-900 shrink-0 sm:w-28">법인등록번호</span>
+                        <span class="text-slate-700">284111-0387807</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:gap-3">
+                        <span class="font-semibold text-slate-900 shrink-0 sm:w-28">사업자등록번호</span>
+                        <span class="text-slate-700">413-88-02779</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:gap-3">
+                        <span class="font-semibold text-slate-900 shrink-0 sm:w-28">공고일</span>
                         <span class="text-slate-700">2026년 12월 21일</span>
                     </div>
-                    <div class="flex gap-2">
-                        <span class="font-semibold text-slate-900 shrink-0 w-20">회사명</span>
-                        <span class="text-slate-700">시티모빌 주식회사 (CityMobile Inc.)</span>
+                    <div class="flex flex-col sm:flex-row sm:gap-3">
+                        <span class="font-semibold text-slate-900 shrink-0 sm:w-28">채권신고기간</span>
+                        <span class="text-blue-700 font-medium">공고 게재일 익일로부터 2개월 이내 (2026년 12월 22일 ~ 2027년 2월 21일)</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:gap-3">
+                        <span class="font-semibold text-slate-900 shrink-0 sm:w-28">신고방법</span>
+                        <span class="text-slate-700">본점 주소 우편(등기) 또는 방문 제출</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:gap-3">
+                        <span class="font-semibold text-slate-900 shrink-0 sm:w-28">청산인</span>
+                        <span class="text-slate-700 font-semibold">서요한</span>
                     </div>
                 </div>
 
                 <div class="pt-2 text-right">
                     <p class="text-sm text-slate-500">2026년 12월 21일</p>
-                    <p class="text-base font-bold text-slate-900 mt-1">시티모빌 주식회사 대표이사</p>
+                    <p class="text-base font-bold text-slate-900 mt-1">시티모빌 주식회사 청산인 서요한</p>
                 </div>
             </div>
 
