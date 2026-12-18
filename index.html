@@ -1,15 +1,491 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>시티모빌 주식회사 (CityMobile Inc.) | 스마트 모빌리티 &amp; 미래 기술</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050b18',
+                            900: '#0a1428',
+                            800: '#10203d',
+                        },
+                        electric: {
+                            500: '#2563eb',
+                            400: '#3b82f6',
+                            300: '#60a5fa',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 부드러운 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 히어로 섹션 배경 폴백 그라데이션 및 이미지 오버레이 */
+        .hero-bg-fallback {
+            background: linear-gradient(135deg, #050b18 0%, #0f1f3d 50%, #172f5c 100%);
+        }
+        /* 모달 애니메이션 */
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.96) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        .modal-animate {
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* 네비게이션 블러 효과 */
+        .glass-nav {
+            background: rgba(5, 11, 24, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
 </head>
-<body>
-    <div id="root">
-           corp del
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- 상단 고정 네비게이션 바 -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-white/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- 로고 -->
+                <a href="#top" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-tight">
+                        <span class="text-white font-extrabold text-lg tracking-tight">CityMobile <span class="text-blue-400 font-semibold">Inc.</span></span>
+                        <span class="text-[11px] text-slate-400 tracking-wide">시티모빌 주식회사</span>
+                    </div>
+                </a>
+
+                <!-- 데스크톱 메뉴 -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-white transition-colors">회사소개</a>
+                    <a href="#tech" class="hover:text-white transition-colors">핵심기술</a>
+                    <a href="#business" class="hover:text-white transition-colors">사업영역</a>
+                    <a href="#notice" class="hover:text-white transition-colors">공지사항</a>
+                </nav>
+
+                <!-- 우측 공고 확인 버튼 -->
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="openNoticeModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold shadow-lg shadow-blue-600/25 transition-all active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+                        </svg>
+                        <span>공고 확인</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 히어로(Hero) 섹션 -->
+    <section id="top" class="relative min-h-[88vh] flex items-center justify-center overflow-hidden hero-bg-fallback pt-20">
+        <!-- 배경 이미지 (스마트 시티 야경) -->
+        <img 
+            src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1920&q=80" 
+            alt="스마트 시티 야경" 
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-50"
+            onerror="this.style.display='none'"
+        >
+        <!-- 어두운 그라데이션 오버레이 (가독성 확보) -->
+        <div class="absolute inset-0 bg-gradient-to-b from-navy-950/80 via-navy-950/65 to-navy-950/95"></div>
+        <!-- 미세한 그리드 패턴 장식 -->
+        <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#60a5fa 1px, transparent 1px); background-size: 32px 32px;"></div>
+
+        <!-- 히어로 텍스트 콘텐츠 -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-16">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-300 text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Smart Mobility &amp; Connected Infrastructure
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.2] mb-6">
+                미래 이동수단과<br class="sm:hidden"> <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">스마트 시티</span>를 연결합니다
+            </h1>
+            
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 font-light leading-relaxed mb-10">
+                시티모빌 주식회사는 전동 이동수단과 지능형 충전 인프라, 소프트웨어 기술을 융합하여<br class="hidden sm:block">
+                더 깨끗하고 효율적인 차세대 도시 모빌리티 생태계를 구축합니다.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button type="button" onclick="openNoticeModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold shadow-xl shadow-blue-600/30 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                    <span>공고문 보기</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+                <a href="#business" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold border border-white/20 backdrop-blur-sm transition-all hover:-translate-y-0.5">
+                    사업 영역
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 회사소개 & 핵심기술 요약 섹션 -->
+    <section id="about" class="py-20 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">About CityMobile</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                        도시의 이동을 혁신하는<br>스마트 모빌리티 기술 파트너
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed text-base sm:text-lg">
+                        시티모빌 주식회사(CityMobile Inc.)는 친환경 전동 이동수단과 IoT 기반 충전·관리 인프라, 맞춤형 소프트웨어 솔루션을 연구·개발하는 기술 중심 기업입니다.
+                    </p>
+                    <p class="text-slate-600 leading-relaxed">
+                        안전하고 지속 가능한 도시 교통 환경을 위해 하드웨어 핵심 부품부터 클라우드 기반 운영 플랫폼까지 통합 모빌리티 서비스를 지향합니다.
+                    </p>
+                    <div id="tech" class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="text-2xl font-extrabold text-blue-600">E-Mobility</div>
+                            <div class="text-xs text-slate-500 mt-1">전동 이동수단 솔루션</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="text-2xl font-extrabold text-blue-600">Smart Grid</div>
+                            <div class="text-xs text-slate-500 mt-1">충전·배터리 인프라</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 col-span-2 sm:col-span-1">
+                            <div class="text-2xl font-extrabold text-blue-600">IT Platform</div>
+                            <div class="text-xs text-slate-500 mt-1">통합 관제 소프트웨어</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-navy-900 aspect-[4/3]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" 
+                            alt="첨단 기술 회로 및 데이터" 
+                            class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700"
+                            onerror="this.style.display='none'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <p class="text-xs font-semibold text-cyan-300 uppercase tracking-wider mb-1">Core Vision</p>
+                            <p class="text-lg font-bold">데이터와 에너지가 유기적으로 연결되는 스마트 시티</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 핵심 사업 영역 섹션 -->
+    <section id="business" class="py-20 sm:py-24 bg-slate-50 border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">Business Areas</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">핵심 사업 영역</h2>
+                <p class="text-slate-600">전동 이동수단 인프라부터 소프트웨어, 핵심 부품 R&amp;D까지 미래 모빌리티 전 주기를 아우릅니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 카드 1: 전동 이동수단 & 충전 인프라 -->
+                <article class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="relative h-52 bg-gradient-to-br from-navy-900 to-blue-900 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80" 
+                            alt="전동 이동수단 및 충전 인프라" 
+                            class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.style.display='none'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/20 to-transparent"></div>
+                        <div class="absolute bottom-4 left-5">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-blue-600/90 text-white text-xs font-semibold">01 · Infrastructure</span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">전동 이동수단 &amp; 충전 인프라</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            전동 이동수단 및 부속품 공급, 각종 이동수단 충전 인프라 구축, 안전 검사대행 및 통합 관리 서비스를 제공합니다.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 카드 2: 소프트웨어 개발 및 공급 -->
+                <article class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="relative h-52 bg-gradient-to-br from-navy-900 to-indigo-900 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80" 
+                            alt="소프트웨어 개발 및 스마트 네트워크" 
+                            class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.style.display='none'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/20 to-transparent"></div>
+                        <div class="absolute bottom-4 left-5">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-cyan-600/90 text-white text-xs font-semibold">02 · Software</span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">소프트웨어 개발 및 공급</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            스마트 모빌리티 관제·운영 플랫폼, 온라인 유통 시스템, 데이터 기반 연동 소프트웨어를 직접 설계하고 공급합니다.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 카드 3: 스마트 부품 R&D -->
+                <article class="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col">
+                    <div class="relative h-52 bg-gradient-to-br from-navy-900 to-slate-800 overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" 
+                            alt="스마트 부품 연구개발" 
+                            class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.style.display='none'"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/20 to-transparent"></div>
+                        <div class="absolute bottom-4 left-5">
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-indigo-600/90 text-white text-xs font-semibold">03 · R&amp;D</span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">스마트 부품 R&amp;D</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            배터리 등 전동 이동수단 원천기술 확보와 관련된 핵심 부품의 연구개발, 제조, 유지보수 및 유통을 수행합니다.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 회사 공지사항 섹션 -->
+    <section id="notice" class="py-20 sm:py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-blue-600 font-bold text-sm tracking-wider uppercase">Official Notice</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">회사 공지사항</h2>
+                </div>
+                <p class="text-sm text-slate-500">항목을 클릭하면 상세 공고문을 확인하실 수 있습니다.</p>
+            </div>
+
+            <!-- 게시판 형태 리스트 -->
+            <div class="border-t-2 border-navy-900 divide-y divide-slate-200 bg-white">
+                <!-- 주요 공고 (2026-12-21) -->
+                <button type="button" onclick="openNoticeModal()" class="w-full text-left py-5 px-4 hover:bg-blue-50/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2 group">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-600 text-white text-xs font-bold shrink-0">공고</span>
+                        <span class="font-semibold text-slate-900 group-hover:text-blue-600 transition-colors text-base">
+                            [공고] 시티모빌 주식회사 주요 안내 및 공고
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-4 text-sm text-slate-500 shrink-0 pl-12 sm:pl-0">
+                        <span>2026.12.21</span>
+                        <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </button>
+
+                <!-- 보조 안내 항목 -->
+                <div class="py-5 px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-slate-600">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold shrink-0">안내</span>
+                        <span class="font-medium text-sm sm:text-base">
+                            시티모빌 주식회사 공식 웹 페이지 안내
+                        </span>
+                    </div>
+                    <span class="text-sm text-slate-400 shrink-0 pl-12 sm:pl-0">2026.12.21</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 (회사 기본 정보) -->
+    <footer class="bg-navy-950 text-slate-400 py-14 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between gap-8 pb-10 border-b border-white/10">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <span class="text-white font-bold text-lg">시티모빌 주식회사 <span class="text-slate-400 font-normal text-sm">(CityMobile Inc.)</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        미래 이동수단과 스마트 시티를 연결하는 친환경 모빌리티 기술 기업
+                    </p>
+                </div>
+
+                <div class="text-sm space-y-2 leading-relaxed">
+                    <p><span class="text-slate-500 font-medium">회사명 :</span> <span class="text-slate-300">시티모빌 주식회사 (CityMobile Inc.)</span></p>
+                    <p><span class="text-slate-500 font-medium">사업자등록번호 :</span> <span class="text-slate-300">413-88-02779</span> &nbsp;|&nbsp; <span class="text-slate-500 font-medium">법인등록번호 :</span> <span class="text-slate-300">284111-0387807</span></p>
+                    <p><span class="text-slate-500 font-medium">본점 주소 :</span> <span class="text-slate-300">경기도 남양주시 별내중앙로 30, 6층 605-181호 (별내동, 별내 로데오몰)</span></p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 CityMobile Inc. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="openNoticeModal()" class="hover:text-slate-300 transition-colors">공식 공고문 보기</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 공식 공고 모달 팝업 -->
+    <div id="noticeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <!-- 배경 오버레이 (클릭 시 닫기) -->
+        <div class="absolute inset-0 bg-navy-950/75 backdrop-blur-sm transition-opacity" onclick="closeNoticeModal()"></div>
+
+        <!-- 모달 본체 -->
+        <div class="relative z-10 w-full max-w-lg bg-white rounded-3xl shadow-2xl overflow-hidden modal-animate border border-slate-200">
+            <!-- 모달 상단 헤더 -->
+            <div class="bg-gradient-to-r from-navy-900 via-navy-800 to-blue-900 px-6 py-5 text-white flex items-start justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-500/30 border border-blue-400/40 text-blue-200 text-[11px] font-semibold mb-2">
+                        공식 공고 · 2026.12.21
+                    </div>
+                    <h2 id="modalTitle" class="text-lg sm:text-xl font-bold leading-snug">
+                        [공고] 시티모빌 주식회사 주요 안내 및 공고
+                    </h2>
+                </div>
+                <button type="button" onclick="closeNoticeModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="팝업 닫기">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 모달 본문 -->
+            <div class="px-6 py-6 text-slate-700 text-sm sm:text-[15px] leading-relaxed space-y-4 max-h-[60vh] overflow-y-auto">
+                <p class="font-medium text-slate-900">
+                    항상 시티모빌 주식회사를 아껴주시고 성원해 주시는 주주 및 관계자 여러분께 깊은 감사의 말씀을 드립니다.
+                </p>
+                <p>
+                    당사는 경영 효율화 및 법인 운영 체계의 투명한 정비를 위하여 아래와 같이 주요 사항을 공식 안내·공고합니다. 관련 문의 사항이 있으신 경우 본점 주소지 또는 공식 연락처를 통해 확인해 주시기 바랍니다.
+                </p>
+
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-sm">
+                    <div class="flex gap-2">
+                        <span class="font-semibold text-slate-900 shrink-0 w-20">공고명</span>
+                        <span class="text-slate-700">시티모빌 주식회사 주요 안내 및 공고</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="font-semibold text-slate-900 shrink-0 w-20">공고일자</span>
+                        <span class="text-slate-700">2026년 12월 21일</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <span class="font-semibold text-slate-900 shrink-0 w-20">회사명</span>
+                        <span class="text-slate-700">시티모빌 주식회사 (CityMobile Inc.)</span>
+                    </div>
+                </div>
+
+                <div class="pt-2 text-right">
+                    <p class="text-sm text-slate-500">2026년 12월 21일</p>
+                    <p class="text-base font-bold text-slate-900 mt-1">시티모빌 주식회사 대표이사</p>
+                </div>
+            </div>
+
+            <!-- 모달 하단 액션 바 -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-4">
+                <label class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 cursor-pointer select-none">
+                    <input type="checkbox" id="hideTodayCheckbox" class="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <span>오늘 하루 보지 않기</span>
+                </label>
+                <button type="button" onclick="closeNoticeModal()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold transition-colors active:scale-95">
+                    닫기
+                </button>
+            </div>
+        </div>
     </div>
-    <script src="index.js"></script> 
+
+    <script>
+        const STORAGE_KEY = 'citymobile_hide_notice_date';
+
+        // 오늘 날짜 문자열 (YYYY-MM-DD)
+        function getTodayString() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        // 모달 열기
+        function openNoticeModal() {
+            const modal = document.getElementById('noticeModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 모달 닫기
+        function closeNoticeModal() {
+            const modal = document.getElementById('noticeModal');
+            const checkbox = document.getElementById('hideTodayCheckbox');
+            if (!modal) return;
+
+            // '오늘 하루 보지 않기' 체크 시 localStorage 저장
+            if (checkbox && checkbox.checked) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, getTodayString());
+                } catch (e) {
+                    // 스토리지 접근 제한 환경 예외 처리
+                }
+            }
+
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // ESC 키로 모달 닫기
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                const modal = document.getElementById('noticeModal');
+                if (modal && !modal.classList.contains('hidden')) {
+                    closeNoticeModal();
+                }
+            }
+        });
+
+        // 페이지 로드 시 자동 팝업 표시 여부 확인
+        window.addEventListener('DOMContentLoaded', function () {
+            let hideDate = null;
+            try {
+                hideDate = localStorage.getItem(STORAGE_KEY);
+            } catch (e) {
+                hideDate = null;
+            }
+
+            if (hideDate !== getTodayString()) {
+                openNoticeModal();
+            }
+        });
+    </script>
 </body>
 </html>
